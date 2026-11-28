@@ -112,3 +112,9 @@ This creates `keys/ledger_private.pem` (git-ignored, never commit it) and `keys/
 - The blockchain proves the decisions were not modified afterwards. It does not prove that the
   forecasts are accurate or that the strategy is profitable.
 - See `reports/report.md` for results, limits and the requirement checklist.
+
+## Results at a glance
+See `reports/report.md` (generated from the result files) and `reports/checklist.md`.
+In short: the frozen GRU-based system was profitable on all 3 validation folds, but **lost 5.83 % (KRW)
+on the independent last-year test**, while Buy and Hold gained 72 %. The causes and proposed fixes are
+in the report. Traceability and automation work as specified and are covered by tests.

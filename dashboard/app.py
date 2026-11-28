@@ -102,7 +102,7 @@ with tabs[1]:
     st.subheader("Model comparison (walk-forward validation, 3 yearly folds)")
     mc = csv("reports/model_comparison.csv")
     if mc is not None:
-        st.dataframe(mc, use_container_width=True)
+        st.dataframe(mc, width="stretch")
     sel = jload("reports/selection.json")
     if sel:
         st.subheader("Selected pair")
@@ -110,7 +110,7 @@ with tabs[1]:
     sg = csv("reports/strategy_grid.csv")
     if sg is not None:
         st.subheader("Strategy grid (top 50 by stability score)")
-        st.dataframe(sg.head(50), use_container_width=True)
+        st.dataframe(sg.head(50), width="stretch")
     bv = csv("reports/benchmarks_validation.csv")
     if bv is not None:
         st.subheader("Benchmarks on the validation folds")
@@ -123,11 +123,11 @@ with tabs[2]:
         st.caption(f"{test['label']} - period {test['period'][0]} to {test['period'][1]}")
         eq = csv("reports/test_equity.csv", index_col=0, parse_dates=True)
         cols = {"agents": "Agents (frozen DL strategy)", "buy_and_hold": "Buy and Hold", "sma_crossover": "SMA crossover"}
-        st.plotly_chart(equity_chart(eq, "Portfolio value after all costs", cols), use_container_width=True)
-        st.plotly_chart(dd_chart(eq, cols), use_container_width=True)
+        st.plotly_chart(equity_chart(eq, "Portfolio value after all costs", cols), width="stretch")
+        st.plotly_chart(dd_chart(eq, cols), width="stretch")
         st.subheader("Indicators")
         st.dataframe(pd.DataFrame({"Agents": fmt_metrics(test["agents"]), "Buy and Hold": fmt_metrics(test["buy_and_hold"]),
-                                   "SMA crossover": fmt_metrics(test["sma_crossover"])}), use_container_width=True)
+                                   "SMA crossover": fmt_metrics(test["sma_crossover"])}), width="stretch")
         st.subheader("USD view: trading result vs exchange-rate effect")
         st.dataframe(pd.DataFrame({"Agents": test["agents_fx"], "Buy and Hold": test["buy_and_hold_fx"],
                                    "SMA crossover": test["sma_fx"]}))
@@ -139,12 +139,12 @@ with tabs[2]:
             fig.add_scatter(x=fc.index, y=100 * (fc["mu"] + fc["unc"]), name="+1 seed std", line=dict(dash="dot"))
             fig.add_scatter(x=fc.index, y=100 * (fc["mu"] - fc["unc"]), name="-1 seed std", line=dict(dash="dot"))
             fig.update_layout(height=300, margin=dict(t=20, b=10))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         st.write("Forecast metrics (test):", test["forecast_metrics_test"])
         st.subheader("Operations")
         days = csv("reports/test_days.csv")
         if days is not None:
-            st.dataframe(days[days["fill_qty"] > 0], use_container_width=True)
+            st.dataframe(days[days["fill_qty"] > 0], width="stretch")
         st.subheader("Sensitivity: doubled costs")
         st.dataframe(pd.DataFrame({k: fmt_metrics(v) for k, v in test["doubled_costs"].items()}))
 
@@ -152,7 +152,7 @@ with tabs[3]:
     st.warning("REPLAY = demonstration that steps through recent history. Never mixed with live results.")
     blocks = read_blocks(ROOT / cfg["blockchain"]["ledgers"]["replay"])
     if blocks:
-        st.dataframe(view_frame(blocks), use_container_width=True, height=500)
+        st.dataframe(view_frame(blocks), width="stretch", height=500)
     else:
         st.info("Run `python -m src.simulation.replay` to create a replay.")
 
@@ -172,8 +172,8 @@ with tabs[4]:
         st.write(status.get("events"))
     if hist is not None and len(hist):
         st.plotly_chart(equity_chart(hist, "Live paper portfolio value", {"equity": "Live portfolio"}),
-                        use_container_width=True)
-        st.dataframe(hist.tail(30), use_container_width=True)
+                        width="stretch")
+        st.dataframe(hist.tail(30), width="stretch")
     else:
         st.info("No live session processed yet.")
 
@@ -200,6 +200,6 @@ with tabs[5]:
             v = v[v["action"].str.contains(act, case=False)]
         if len(dr) == 2:
             v = v[(v["trading_date"] >= str(dr[0])) & (v["trading_date"] <= str(dr[1]))]
-        st.dataframe(v, use_container_width=True, height=600)
+        st.dataframe(v, width="stretch", height=600)
         st.caption("The chain proves the records were not modified afterwards. It does not prove that the "
                    "forecasts are accurate or that the strategy is profitable.")

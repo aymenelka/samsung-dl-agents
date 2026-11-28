@@ -132,7 +132,7 @@ def main() -> None:
     table.to_csv(path("reports/test_comparison.csv"))
     days.to_csv(path("reports/test_days.csv"))
     tab.loc[start:end].to_csv(path("reports/test_forecasts.csv"))
-    eq = pd.DataFrame({"agents": days["equity"], "buy_and_hold": bh_eq.values, "sma_crossover": sma_eq.values},
+    eq = pd.DataFrame({"agents": days["equity"].values, "buy_and_hold": bh_eq.values, "sma_crossover": sma_eq.values},
                       index=pd.to_datetime(days.index))
     eq.to_csv(path("reports/test_equity.csv"))
     _plots(eq, cap)
@@ -145,10 +145,12 @@ def main() -> None:
 def _plots(eq: pd.DataFrame, cap: float) -> None:
     fig, ax = plt.subplots(2, 1, figsize=(11, 7), sharex=True, gridspec_kw={"height_ratios": [2, 1]})
     names = {"agents": "Agents (frozen DL strategy)", "buy_and_hold": "Buy and Hold", "sma_crossover": "SMA crossover"}
+    style = {"agents": dict(color="tab:blue", lw=2.4, zorder=5), "buy_and_hold": dict(color="tab:orange", lw=1.2),
+             "sma_crossover": dict(color="tab:green", lw=1.2, ls="--")}
+    ax[0].axhline(cap / 1e9, color="grey", lw=0.8, ls=":", zorder=1, label="initial capital")
     for c in eq:
-        ax[0].plot(eq.index, eq[c] / 1e9, label=names[c])
-        ax[1].plot(eq.index, 100 * drawdown(eq[c]), label=names[c])
-    ax[0].axhline(cap / 1e9, color="grey", lw=0.8, ls="--")
+        ax[0].plot(eq.index, eq[c] / 1e9, label=names[c], **style[c])
+        ax[1].plot(eq.index, 100 * drawdown(eq[c]), label=names[c], **style[c])
     ax[0].set_ylabel("Portfolio value (billion KRW)")
     ax[0].set_title("Test period (last 12 months): equity after all costs")
     ax[0].legend()
