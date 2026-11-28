@@ -1,0 +1,24 @@
+{
+  "kind": "gru",
+  "horizon": 10,
+  "best_params": {
+    "window": 20,
+    "units": 16,
+    "layers": 2,
+    "dropout": 0.48216734920441906,
+    "lr": 0.002626326421361151,
+    "batch_size": 256,
+    "loss": "mse",
+    "weight_decay": 0.005530133164877029
+  },
+  "best_mean_IC": 0.2142730882798071,
+  "best_ic_folds": [
+    0.262,
+    0.2766,
+    0.1042
+  ],
+  "best_DA": 0.569672131147541,
+  "n_trials": 30,
+  "n_pruned": 9,
+  "seconds": 1769.3
+}

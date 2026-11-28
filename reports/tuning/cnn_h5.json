@@ -1,0 +1,24 @@
+{
+  "kind": "cnn",
+  "horizon": 5,
+  "best_params": {
+    "window": 10,
+    "units": 32,
+    "layers": 2,
+    "dropout": 0.06986970608227022,
+    "lr": 0.00045305319293499635,
+    "batch_size": 128,
+    "loss": "huber",
+    "weight_decay": 7.292353429290229e-06
+  },
+  "best_mean_IC": 0.18314721731848205,
+  "best_ic_folds": [
+    0.3822,
+    0.0601,
+    0.1072
+  ],
+  "best_DA": 0.6010928961748634,
+  "n_trials": 30,
+  "n_pruned": 6,
+  "seconds": 1053.0
+}

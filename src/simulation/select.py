@@ -6,6 +6,8 @@ each fold separately, starting from 1,000,000 USD converted at the fold's start 
 
 Selection rule (decided before looking at any test data):
   1. Deep Learning models only (assignment requirement); baselines are reported for honesty.
+     LSTM/GRU are preferred unless another DL model is clearly better (stability score higher
+     by more than one standard error of its mean fold Sharpe).
   2. Net profit > 0 in at least 2 of the 3 folds AND summed over the folds.
   3. Worst-fold maximum drawdown <= strategy_search.max_drawdown_limit (20 %).
   4. Highest stability score = mean fold Sharpe - 0.5 x std of fold Sharpe.
@@ -129,8 +131,12 @@ def main() -> None:
     ds = build_dataset(clean, cfg)
     pairs = [(k, h) for k in KINDS for h in cfg["targets"]["horizons"]
              if path(f"reports/predictions/wf_{k}_h{h}.csv").exists()]
-    with ProcessPoolExecutor(max_workers=7) as ex:
-        grid = pd.DataFrame([r for rows in ex.map(_eval_pair, pairs) for r in rows])
+    import sys
+    if "--reuse" in sys.argv and path("reports/strategy_grid_folds.csv").exists():
+        grid = pd.read_csv(path("reports/strategy_grid_folds.csv"))   # same simulations, re-ranked
+    else:
+        with ProcessPoolExecutor(max_workers=7) as ex:
+            grid = pd.DataFrame([r for rows in ex.map(_eval_pair, pairs) for r in rows])
     bench = benchmarks(cfg, ds, clean["fx"]["close"])
     grid.to_csv(path("reports/strategy_grid_folds.csv"), index=False)
     bench.to_csv(path("reports/benchmarks_validation.csv"), index=False)
@@ -150,7 +156,21 @@ def main() -> None:
     best_any = s[s["eligible"]].head(1)
     if dl.empty:
         raise SystemExit("No Deep Learning pair meets the selection rule - see reports/strategy_grid.csv")
-    pick = dl.iloc[0]
+    # Assignment preference: LSTM or GRU unless another DL model is CLEARLY better, defined as a
+    # stability score higher by more than one standard error of its mean fold Sharpe.
+    pref, other = dl[dl.model.isin(["lstm", "gru"])], dl[~dl.model.isin(["lstm", "gru"])]
+    n_folds = len(cfg["split"]["validation_folds"])
+    preference_note = "best eligible LSTM/GRU pair"
+    pick = pref.iloc[0] if len(pref) else dl.iloc[0]
+    if len(pref) and len(other):
+        o = other.iloc[0]
+        margin = o.stability_score - pick.stability_score
+        se = o.std_sharpe / np.sqrt(n_folds)
+        if margin > se:
+            pick, preference_note = o, f"{o.model} is clearly better (margin {margin:.2f} > SE {se:.2f})"
+        else:
+            preference_note = (f"best other DL pair ({o.model} h{o.horizon}, score {o.stability_score:.3f}) is "
+                               f"not clearly better: margin {margin:.2f} <= one standard error {se:.2f}")
     params = grid[(grid.model == pick.model) & (grid.horizon == pick.horizon)
                   & (grid.strategy == pick.strategy)].iloc[0]
     sp = {k[2:]: params[k] for k in params.index if k.startswith("p_")}
@@ -168,6 +188,7 @@ def main() -> None:
                        for k, v in pick.items()},
         "same_pair_without_downtrend_protection": nodt.iloc[0].to_dict() if len(nodt) else None,
         "best_eligible_any_model": best_any.iloc[0].to_dict() if len(best_any) else None,
+        "preference_rule": preference_note,
         "n_candidates": int(len(s)), "n_eligible": int(s["eligible"].sum()),
         "n_dl_eligible": int(len(dl)),
         "retrain_rule": "retrain once every 12 months on all data available (purged), "
