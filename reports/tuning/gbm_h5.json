@@ -1,0 +1,22 @@
+{
+  "kind": "gbm",
+  "horizon": 5,
+  "best_params": {
+    "n_estimators": 100,
+    "learning_rate": 0.012919113042741563,
+    "num_leaves": 22,
+    "min_child_samples": 316,
+    "subsample": 0.5422624275201229,
+    "colsample_bytree": 0.7106471386696355
+  },
+  "best_mean_IC": 0.05898374744429622,
+  "best_ic_folds": [
+    0.0696,
+    0.0138,
+    0.0936
+  ],
+  "best_DA": 0.5286885245901639,
+  "n_trials": 20,
+  "n_pruned": 1,
+  "seconds": 19.9
+}

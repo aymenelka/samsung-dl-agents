@@ -1,0 +1,17 @@
+{
+  "kind": "ridge",
+  "horizon": 10,
+  "best_params": {
+    "alpha": 1804.9419066778855
+  },
+  "best_mean_IC": 0.15811133191429305,
+  "best_ic_folds": [
+    0.1959,
+    0.181,
+    0.0975
+  ],
+  "best_DA": 0.5724043715846995,
+  "n_trials": 20,
+  "n_pruned": 10,
+  "seconds": 3.9
+}
