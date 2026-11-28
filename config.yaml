@@ -88,4 +88,47 @@ live:
   log_dir: live/logs
   min_seoul_time_for_final_bar: "15:45"
 
-frozen: null                   # filled by src/freeze.py
+frozen:
+  frozen_at_utc: '2026-11-28T17:53:38+00:00'
+  git_commit_at_freeze: f017915
+  selection_file_sha256: e2f85d0e005caf12
+  raw_snapshot_sha256: d655e480b16f1b6a
+  model: gru
+  horizon: 5
+  hyperparameters:
+    window: 20
+    units: 16
+    layers: 2
+    dropout: 0.47325115073984025
+    lr: 0.0024488818124863724
+    batch_size: 128
+    loss: mse
+    weight_decay: 1.3429650755949847e-06
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  features: all columns of src.features.build (use_exog=['kospi', 'sox', 'fx'])
+  strategy:
+    kind: threshold
+    buy_z: 1.0
+    sell_z: -0.5
+    size_k: 1.0
+    protection: true
+    dt_band: 0.0
+    dt_slope: false
+    dt_action: close
+    centered: false
+  strategy_label: thr(b1.0,s-0.5)+DT(band0.0,level,close)
+  risk:
+    max_exposure: 0.95
+    stop_loss: 0.08
+    stop_cooldown_days: 5
+    max_drawdown_stop: 0.15
+    drawdown_resume_days: 10
+  retrain_rule: retrain once every 12 months on all data available (purged), as in
+    the yearly walk-forward folds
+  retrain_every_days: 365
+  after_test_change: null
