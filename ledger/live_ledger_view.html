@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live ledger - Samsung multi-agent system</title>
+<style>
+body{font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;margin:20px;color:#1d2433;background:#fafbfc}
+h1{font-size:20px;margin:0 0 6px} .ok{background:#1f7a3a;color:#fff;padding:2px 8px;border-radius:4px}
+.bad{background:#b3261e;color:#fff;padding:2px 8px;border-radius:4px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0} select,input{padding:4px 6px}
+table{border-collapse:collapse;width:100%;background:#fff} th,td{border-bottom:1px solid #e3e6eb;padding:5px 7px;
+text-align:left;vertical-align:top} th{position:sticky;top:0;background:#eef1f5;font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} td.reason{max-width:520px}
+tr.ForecastAgent td:first-child{border-left:4px solid #3b6fd4} tr.StrategyAgent td:first-child{border-left:4px solid #8a4fd1}
+tr.RiskAgent td:first-child{border-left:4px solid #d18a1f} tr.ExecutionAgent td:first-child{border-left:4px solid #1f8a5a}
+code{font-size:12px} .note{color:#5b6475;font-size:13px}
+</style></head><body>
+<h1>Live ledger &mdash; Samsung Electronics (005930.KS) simulated multi-agent system</h1>
+<p><span class='ok'>CHAIN VALID</span> 3 blocks, all hashes, links and Ed25519 signatures verified. Head hash <code>f5fe05fa13c6305257846fb9860348a9ded6364684ddc637c467b7c15754f6ed</code></p>
+<p class="note">Generated automatically from <code>live_ledger.jsonl</code>; never edited by hand. One block per agent
+action; the four blocks of one decision share a <code>decision_id</code>. Virtual portfolio only: no real orders or money.
+The chain proves the records were not changed afterwards; it does not prove the forecasts are accurate or profitable.</p>
+<div class="filters">
+<label>Agent <select id="fa"><option value="">all</option><option>ForecastAgent</option><option>StrategyAgent</option>
+<option>RiskAgent</option><option>ExecutionAgent</option></select></label>
+<label>Action contains <input id="fx" placeholder="e.g. BUY, REJECTED"></label>
+<label>From <input id="fd1" type="date"></label><label>To <input id="fd2" type="date"></label>
+<span id="cnt" class="note"></span></div>
+<table><thead><tr><th>Block</th><th>Trading date</th><th>Decision ID</th><th>Agent</th><th>Action</th><th>Qty</th>
+<th>Price (KRW)</th><th>Costs (KRW)</th><th>Portfolio value (KRW)</th><th>Reason</th><th>Hash</th></tr></thead>
+<tbody id="tb"></tbody></table>
+<script>
+const D=[{"block": 0, "trading_date": "2026-11-27", "fill_date": "", "decision_id": "LV-2026-11-27", "agent": "ForecastAgent", "action": "FORECAST -0.35%", "quantity": "", "price_krw": 179100.0, "costs_krw": "", "portfolio_value_krw": 1342969970.7, "reason": "GRU ensemble predicts a fall of -0.35% over the next 5 session(s) (seed spread 0.35%, strength z=-0.57).", "run_label": "live", "short_hash": "afee415100ce", "timestamp_utc": "2026-11-28T17:57:29+00:00", "timestamp_seoul": "2026-11-29T02:57:29+09:00"}, {"block": 1, "trading_date": "2026-11-27", "fill_date": "", "decision_id": "LV-2026-11-27", "agent": "StrategyAgent", "action": "SIGNAL HOLD", "quantity": "", "price_krw": 179100.0, "costs_krw": "", "portfolio_value_krw": 1342969970.7, "reason": "Forecast strength z=-0.57 below sell level -0.5.", "run_label": "live", "short_hash": "7d8a7d267939", "timestamp_utc": "2026-11-28T17:57:29+00:00", "timestamp_seoul": "2026-11-29T02:57:29+09:00"}, {"block": 2, "trading_date": "2026-11-27", "fill_date": "", "decision_id": "LV-2026-11-27", "agent": "RiskAgent", "action": "NO_ORDER NONE", "quantity": 0.0, "price_krw": 179100.0, "costs_krw": "", "portfolio_value_krw": 1342969970.7, "reason": "NO_ORDER: no order. Nothing to trade. Drawdown 0.0%.", "run_label": "live", "short_hash": "f5fe05fa13c6", "timestamp_utc": "2026-11-28T17:57:29+00:00", "timestamp_seoul": "2026-11-29T02:57:29+09:00"}];
+const f=(v,d=0)=>v===""||v===null?"":Number(v).toLocaleString("en-US",{maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function draw(){const a=fa.value,x=fx.value.toUpperCase(),d1=fd1.value,d2=fd2.value;
+const r=D.filter(b=>(!a||b.agent===a)&&(!x||String(b.action).toUpperCase().includes(x))&&(!d1||b.trading_date>=d1)&&(!d2||b.trading_date<=d2));
+cnt.textContent=r.length+" of "+D.length+" blocks";
+tb.innerHTML=r.slice(-3000).map(b=>`<tr class="${b.agent}"><td class=num>${b.block}</td><td>${b.trading_date}${b.fill_date?"<br><span class=note>fill "+b.fill_date+"</span>":""}</td>
+<td>${b.decision_id}</td><td>${b.agent}</td><td>${esc(b.action)}</td><td class=num>${f(b.quantity)}</td>
+<td class=num>${f(b.price_krw,2)}</td><td class=num>${f(b.costs_krw)}</td><td class=num>${f(b.portfolio_value_krw)}</td>
+<td class=reason>${esc(b.reason)}</td><td><code>${b.short_hash}</code></td></tr>`).join("");}
+[fa,fx,fd1,fd2].forEach(e=>e.addEventListener("input",draw));draw();
+</script></body></html>

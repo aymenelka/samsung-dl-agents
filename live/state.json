@@ -1,0 +1,41 @@
+{
+  "live_start": "2026-11-27",
+  "initial_capital_krw": 1342969970.703125,
+  "fx_start": 1342.969970703125,
+  "engine": {
+    "portfolio": {
+      "cash": 1342969970.703125,
+      "shares": 0,
+      "avg_cost": 0.0,
+      "fees_paid": 0.0,
+      "slippage_paid": 0.0,
+      "n_fills": 0,
+      "closed_trades": []
+    },
+    "strategy_state": {
+      "trend": "DOWNTREND"
+    },
+    "risk_state": {
+      "peak": 1342969970.703125,
+      "halted": false,
+      "halt_days": 0,
+      "cooldown": 0
+    },
+    "pending": {
+      "decision_date": "2026-11-27",
+      "order": {
+        "decision_id": "LV-2026-11-27",
+        "date": "2026-11-27",
+        "status": "NO_ORDER",
+        "order_side": "NONE",
+        "order_quantity": 0,
+        "approved_weight": 0.0,
+        "rules_applied": [],
+        "reason": "NO_ORDER: no order. Nothing to trade. Drawdown 0.0%."
+      }
+    },
+    "last_date": "2026-11-27"
+  },
+  "last_date": "2026-11-27",
+  "updated_at_seoul": "2026-11-29T02:57:25+09:00"
+}
