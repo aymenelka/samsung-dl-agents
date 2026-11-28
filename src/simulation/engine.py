@@ -131,7 +131,7 @@ def run_period(cfg: dict, prices: pd.DataFrame, X: pd.DataFrame, table: pd.DataF
     """Simulate every session in [start, end]. Decisions are made on each session's close and
     filled at the next session's open; the order from the last session stays pending."""
     idx = X.index[(X.index >= pd.Timestamp(start)) & (X.index <= pd.Timestamp(end))]
-    fa = ForecastAgent(table, horizon, model, model_version)
+    fa = ForecastAgent(table, horizon, model, model_version, centered=sp.centered)
     orch = Orchestrator(cfg, sp, fa, mode, ledger, capital_krw=capital_krw,
                         cost_multiplier=cost_multiplier, model_version=model_version,
                         config_version=config_version)

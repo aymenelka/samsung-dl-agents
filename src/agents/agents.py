@@ -23,25 +23,31 @@ Z_WINDOW = 250  # past predictions used to normalise the forecast into a z-score
 
 # =============================================================================== 1. Forecast
 def forecast_table(mu: pd.Series, unc: pd.Series) -> pd.DataFrame:
-    """z_t = mu_t / std(mu_{t-250..t-1}): uses only predictions made before day t."""
+    """Forecast strength from predictions made BEFORE day t only (past 250 sessions):
+    z  = mu_t / std(mu_{t-250..t-1})                       (raw level)
+    zc = (mu_t - mean(mu_{t-250..t-1})) / std(...)          (centred: removes model bias)"""
     sd = mu.rolling(Z_WINDOW, min_periods=60).std().shift(1)
-    return pd.DataFrame({"mu": mu, "unc": unc, "z": mu / sd})
+    mean = mu.rolling(Z_WINDOW, min_periods=60).mean().shift(1)
+    return pd.DataFrame({"mu": mu, "unc": unc, "z": mu / sd, "zc": (mu - mean) / sd})
 
 
 class ForecastAgent:
     agent_id = "ForecastAgent"
 
-    def __init__(self, table: pd.DataFrame, horizon: int, model: str, model_version: str):
+    def __init__(self, table: pd.DataFrame, horizon: int, model: str, model_version: str,
+                 centered: bool = False):
         self.table, self.horizon, self.model, self.model_version = table, horizon, model, model_version
+        self.centered = centered
 
     def run(self, decision_id: str, snap: MarketSnapshot) -> ForecastMessage:
         r = self.table.loc[pd.Timestamp(snap.date)]
-        mu, unc, z = float(r["mu"]), float(r["unc"]), float(r["z"])
+        mu, unc, z = float(r["mu"]), float(r["unc"]), float(r["zc" if self.centered else "z"])
         if not np.isfinite(z):
             z = 0.0
         direction = "a rise" if mu > 0 else "a fall"
         reason = (f"{self.model.upper()} ensemble predicts {direction} of {mu * 100:+.2f}% over the next "
-                  f"{self.horizon} session(s) (seed spread {unc * 100:.2f}%, strength z={z:+.2f}).")
+                  f"{self.horizon} session(s) (seed spread {unc * 100:.2f}%, strength z={z:+.2f}"
+                  + (" relative to its recent forecasts" if self.centered else "") + ").")
         return ForecastMessage(decision_id, snap.date, self.horizon, mu, unc, z, self.model,
                                self.model_version, reason)
 
@@ -57,6 +63,7 @@ class StrategyParams:
     dt_band: float = 0.03            # hysteresis band around SMA-200
     dt_slope: bool = True            # also require a falling SMA-200 to enter a downtrend
     dt_action: str = "close"         # close | reduce
+    centered: bool = False           # use the centred forecast strength (zc) instead of z
 
     def to_dict(self):
         return asdict(self)
@@ -67,7 +74,7 @@ class StrategyParams:
                 "hybrid": f"hyb(b{self.buy_z},s{self.sell_z})"}[self.kind]
         prot = (f"+DT(band{self.dt_band},{'slope' if self.dt_slope else 'level'},{self.dt_action})"
                 if self.protection else "+noDT")
-        return core + prot
+        return ("c" if self.centered else "") + core + prot
 
 
 class StrategyAgent:

@@ -39,7 +39,8 @@ def strategy_grid() -> list[StrategyParams]:
     prot = [dict(protection=False)] + [dict(protection=True, dt_band=b, dt_slope=sl, dt_action=a)
                                        for b, sl, a in itertools.product((0.0, 0.03), (True, False),
                                                                          ("close", "reduce"))]
-    return [StrategyParams(**{**c.to_dict(), **p}) for c in cores for p in prot]
+    return [StrategyParams(**{**c.to_dict(), **p, "centered": cen})
+            for cen in (False, True) for c in cores for p in prot]
 
 
 def fx_at(fx: pd.Series, date, strict=True) -> float:
@@ -153,7 +154,7 @@ def main() -> None:
     params = grid[(grid.model == pick.model) & (grid.horizon == pick.horizon)
                   & (grid.strategy == pick.strategy)].iloc[0]
     sp = {k[2:]: params[k] for k in params.index if k.startswith("p_")}
-    sp = {k: (bool(v) if k in ("protection", "dt_slope") else v) for k, v in sp.items()}
+    sp = {k: (bool(v) if k in ("protection", "dt_slope", "centered") else v) for k, v in sp.items()}
     sp_nodt = {**sp, "protection": False}
     nodt_label = StrategyParams(**sp_nodt).label()
     nodt = s[(s.model == pick.model) & (s.horizon == pick.horizon) & (s.strategy == nodt_label)]

@@ -1,0 +1,24 @@
+{
+  "kind": "lstm",
+  "horizon": 10,
+  "best_params": {
+    "window": 10,
+    "units": 32,
+    "layers": 2,
+    "dropout": 0.3521561495666153,
+    "lr": 0.0003972455322880808,
+    "batch_size": 128,
+    "loss": "huber",
+    "weight_decay": 2.283838091935693e-06
+  },
+  "best_mean_IC": 0.23229042813815173,
+  "best_ic_folds": [
+    0.2877,
+    0.096,
+    0.3132
+  ],
+  "best_DA": 0.48633879781420764,
+  "n_trials": 30,
+  "n_pruned": 11,
+  "seconds": 804.7
+}

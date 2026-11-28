@@ -63,3 +63,4 @@ def test_forecast_z_uses_past_predictions_only():
     mu2.iloc[300:] *= 10
     t2 = forecast_table(mu2, mu2 * 0)
     pd.testing.assert_series_equal(t1["z"].iloc[:300], t2["z"].iloc[:300])
+    pd.testing.assert_series_equal(t1["zc"].iloc[:300], t2["zc"].iloc[:300])

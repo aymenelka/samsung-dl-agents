@@ -1,0 +1,50 @@
+# Automated daily "live" paper trading (virtual money only).
+# Runs on weekdays after the Seoul close (15:30 KST = 06:30 UTC) with a delay for Yahoo data,
+# plus a later retry. The runner is idempotent, so the second run does nothing if the first worked.
+name: live-daily
+
+on:
+  schedule:
+    - cron: "45 7 * * 1-5"    # 16:45 KST
+    - cron: "30 10 * * 1-5"   # 19:30 KST retry (late data)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install
+        run: |
+          pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Run the daily cycle
+        env:
+          LEDGER_PRIVATE_KEY: ${{ secrets.LEDGER_PRIVATE_KEY }}
+        run: python live/run_daily.py
+      - name: Verify the chain
+        run: python verify_chain.py
+      - name: Commit state, ledger and logs (external anchor = git history)
+        run: |
+          git config user.name "live-paper-trading-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add live ledger models
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            HEAD_HASH=$(head -n1 ledger/live_LATEST_HASH.txt)
+            git commit -m "live: $(date -u +%Y-%m-%dT%H:%MZ) ledger head ${HEAD_HASH:0:16}"
+            git push
+          fi

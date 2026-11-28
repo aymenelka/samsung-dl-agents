@@ -20,10 +20,12 @@ def load_config(path: Path | str = CONFIG_PATH) -> dict:
         return yaml.safe_load(f)
 
 
-def save_config(cfg: dict, path: Path | str = CONFIG_PATH) -> None:
-    """Rewrite config.yaml (used only by the freeze step)."""
-    with open(path, "w", encoding="utf-8") as f:
-        yaml.safe_dump(cfg, f, sort_keys=False, allow_unicode=True)
+def write_frozen_section(frozen: dict, path: Path | str = CONFIG_PATH) -> None:
+    """Replace only the trailing `frozen:` section of config.yaml (keeps all comments)."""
+    text = Path(path).read_text(encoding="utf-8")
+    head = text[: text.index("\nfrozen:") + 1]
+    block = yaml.safe_dump({"frozen": frozen}, sort_keys=False, allow_unicode=True)
+    Path(path).write_text(head + block, encoding="utf-8")
 
 
 def config_version(cfg: dict) -> str:
