@@ -1,0 +1,75 @@
+{
+  "samsung": {
+    "name": "samsung",
+    "raw_rows": 6724,
+    "duplicates_removed": 0,
+    "missing_price_rows_removed": 0,
+    "non_positive_rows_removed": 0,
+    "zero_volume_rows_removed": 127,
+    "zero_volume_dates_sample": [
+      "2000-02-04",
+      "2000-03-01",
+      "2000-04-05",
+      "2000-04-13",
+      "2000-05-01",
+      "2000-05-05",
+      "2000-05-09",
+      "2000-05-11",
+      "2000-05-30",
+      "2000-06-06"
+    ],
+    "ohlc_inconsistent_rows_repaired": 1,
+    "large_moves_flagged": [],
+    "reversing_spikes_removed": [],
+    "clean_rows": 6597,
+    "first_date": "2000-01-04",
+    "last_date": "2026-11-27",
+    "split_check": {
+      "split_events": {
+        "2018-05-04": 50.0
+      },
+      "max_day_ratio_around_2018_split": 1.0345,
+      "split_already_adjusted": true
+    },
+    "dividend_events": 61
+  },
+  "fx": {
+    "name": "fx",
+    "raw_rows": 5964,
+    "duplicates_removed": 0,
+    "missing_price_rows_removed": 0,
+    "non_positive_rows_removed": 0,
+    "ohlc_inconsistent_rows_repaired": 456,
+    "large_moves_flagged": [],
+    "reversing_spikes_removed": [],
+    "clean_rows": 5964,
+    "first_date": "2003-12-01",
+    "last_date": "2026-11-27"
+  },
+  "kospi": {
+    "name": "kospi",
+    "raw_rows": 6625,
+    "duplicates_removed": 0,
+    "missing_price_rows_removed": 0,
+    "non_positive_rows_removed": 0,
+    "ohlc_inconsistent_rows_repaired": 0,
+    "large_moves_flagged": [],
+    "reversing_spikes_removed": [],
+    "clean_rows": 6625,
+    "first_date": "2000-01-04",
+    "last_date": "2026-11-27"
+  },
+  "sox": {
+    "name": "sox",
+    "raw_rows": 6767,
+    "duplicates_removed": 0,
+    "missing_price_rows_removed": 0,
+    "non_positive_rows_removed": 0,
+    "ohlc_inconsistent_rows_repaired": 0,
+    "large_moves_flagged": [],
+    "reversing_spikes_removed": [],
+    "clean_rows": 6767,
+    "first_date": "2000-01-03",
+    "last_date": "2026-11-27"
+  }
+}

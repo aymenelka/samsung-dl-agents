@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------------------
+# Samsung Electronics (005930.KS) - simulated multi-agent investment system
+# Single source of truth for every setting. Values in the `frozen:` section are
+# written by `python -m src.freeze` after model/strategy selection on
+# train + validation ONLY, and must not be edited after the test is run.
+# ---------------------------------------------------------------------------
+project:
+  name: samsung-dl-agents
+  seed: 42
+  timezone: Asia/Seoul
+
+data:
+  ticker: "005930.KS"
+  fx_ticker: "KRW=X"          # KRW per 1 USD
+  exog_tickers:
+    kospi: "^KS11"            # same exchange, same close -> day t usable
+    sox: "^SOX"               # US close of day t happens after Seoul close -> use t-1
+  start: "2000-01-01"
+  snapshot_end: "2026-11-27"  # last daily bar included in the frozen research snapshot
+  raw_dir: data/raw
+  processed_dir: data/processed
+  outlier_abs_logret: 0.35    # |daily log return| above this is flagged and inspected
+
+portfolio:
+  initial_capital_usd: 1000000
+  long_only: true
+  whole_shares: true
+  leverage: false
+
+costs:                         # applied identically to every strategy and benchmark
+  commission_per_side: 0.00015 # 0.015 % broker commission (assumption)
+  sell_tax: 0.0020             # 0.20 % on sales: 0.05 % securities transaction tax + 0.15 % rural special tax (KOSPI, from 2026-01-01)
+  slippage_per_side: 0.0005    # 0.05 % adverse price move per side
+
+metrics:
+  risk_free_annual: 0.025      # assumption: ~Bank of Korea base rate 2.50 %
+  trading_days_per_year: 252
+
+split:
+  test_start: "2025-11-28"     # test = last 12 months of the snapshot (2025-11-28 .. 2026-11-27)
+  validation_start: "2022-11-28"
+  validation_folds:            # walk-forward folds, each trained on everything before it (purged)
+    - ["2022-11-28", "2023-11-27"]
+    - ["2023-11-28", "2024-11-27"]
+    - ["2024-11-28", "2025-11-27"]
+
+features:
+  return_lags: [1, 2, 3, 5, 10]
+  sma_windows: [5, 20, 50, 200]
+  ema_windows: [12, 26]
+  rsi_window: 14
+  bb_window: 20
+  atr_window: 14
+  vol_window: 20
+  use_exog: [kospi, sox, fx]   # kept only if they improve validation (see reports/feature_check.json)
+
+targets:
+  horizons: [1, 5, 10]         # forward open-to-open log return; label ends at open of t+1+h
+
+models:
+  tabular: [naive, ridge, gbm]
+  deep: [lstm, gru, cnn, cnn_lstm]
+  optuna_trials: 30
+  max_epochs: 60
+  patience: 6
+  final_seeds: [0, 1, 2, 3, 4]
+
+strategy_search:
+  max_drawdown_limit: 0.20     # proposed selection limit on worst validation-fold drawdown
+
+risk:
+  max_exposure: 0.95           # max fraction of equity invested
+  stop_loss: 0.08              # sell if close is 8 % below average entry price
+  stop_cooldown_days: 5
+  max_drawdown_stop: 0.15      # portfolio drawdown from (reset) peak that forces cash
+  drawdown_resume_days: 10     # resume after N days in cash AND no downtrend; peak is reset
+
+blockchain:
+  ledgers:
+    backtest: ledger/backtest_ledger.jsonl
+    replay: ledger/replay_ledger.jsonl
+    live: ledger/live_ledger.jsonl
+  public_key: keys/ledger_public.pem
+  private_key_file: keys/ledger_private.pem   # git-ignored; in CI read from env LEDGER_PRIVATE_KEY
+
+live:
+  state_file: live/state.json
+  log_dir: live/logs
+  min_seoul_time_for_final_bar: "15:45"
+
+frozen: null                   # filled by src/freeze.py

@@ -1,0 +1,17 @@
+numpy
+pandas
+yfinance
+scikit-learn
+lightgbm
+torch
+optuna
+pyyaml
+cryptography
+matplotlib
+plotly
+streamlit
+pytest
+jupyter
+nbconvert
+nbformat
+ipykernel
