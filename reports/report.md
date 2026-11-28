@@ -138,6 +138,8 @@ the entry price) had not fired, so the position was closed at a loss. Downtrend 
 difference (the result is identical without it). Nothing was changed after the test, so it remains an
 independent test.
 
+*Changes made after the test run (disclosed):* a bug in saving `reports/test_equity.csv` left the agents' equity column empty (an index-alignment error), so the agents' line was missing from the chart. The column was rebuilt from the saved day-by-day records (`reports/test_days.csv`) and the code was fixed. No decision, metric or ledger block changed, and no setting was modified.
+
 ## 8. Simulation 2 — live paper trading
 `live/run_daily.py`, scheduled by GitHub Actions on weekdays at 16:45 KST with a retry at 19:30 KST.
 It is idempotent (tested), handles holidays, partial bars and late data, labels missed days as

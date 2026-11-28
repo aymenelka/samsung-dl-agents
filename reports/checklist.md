@@ -58,4 +58,4 @@ Status: ✅ done and executed · ⚠️ done with a stated caveat · ⏳ require
 | 52 | Dashboard (Streamlit) with separate backtest and live tabs | ✅ | `dashboard/app.py` |
 | 53 | Notebook `samsung_project.ipynb`, all sections, executed, `RETRAIN=False` | ✅ | `notebooks/samsung_project.ipynb` (built by `notebooks/build_notebook.py`) |
 | 54 | Report, README, 10-minute demo script | ✅ | `reports/report.md`, `README.md`, `reports/demo_script.md` |
-| 55 | Clean install + notebook top to bottom without errors; tests pass | ✅ | executed in the project venv (Python 3.14, Windows); `pytest`: all tests pass |
+| 55 | Clean install + notebook top to bottom without errors; tests pass | ✅ | verified on a fresh `git clone` + new venv from `requirements.txt` (Python 3.14, Windows): ledgers valid, notebook 0 errors, 23 tests passed + 3 live tests skipped (they need the private signing key); with the key, all 26 pass |
