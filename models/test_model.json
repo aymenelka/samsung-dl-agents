@@ -1,0 +1,16 @@
+{
+  "target": "test",
+  "model": "gru",
+  "horizon": 5,
+  "train_end": "2025-11-19",
+  "boundary": "2025-11-28",
+  "trained_at_data_end": "2026-11-27",
+  "version": "7f13c36db108",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
