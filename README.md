@@ -9,6 +9,39 @@ Simulated profits do not guarantee future profits.
 Asset change from the original statement: **Samsung Electronics (005930.KS, daily, Yahoo
 Finance)** replaces gold (XAU/USD, Kaggle). The reasons are given in the report and the notebook.
 
+## Version 2: the system in use now (short version)
+
+**Result on the test year (2025-11-28 → 2026-11-27), after all costs, starting from 1,000,000 USD:**
+
+| | Return (KRW) | Max drawdown | Sharpe |
+|---|---|---|---|
+| **v2 (used now)** | **+52.4 %** | 49.7 % | 1.00 |
+| v1 (first frozen version) | −5.8 % | 17.9 % | −0.61 |
+| Buy and Hold | +72.4 % | 52.9 % | 1.07 |
+| SMA crossover 20/50 | +94.6 % | 47.0 % | 1.35 |
+
+v2 uses the **same GRU model** as v1. Only the decision rules are new, and they're kept simple:
+1. Price above its 200-day average → invested (95 %). If the GRU forecasts a fall (z < −1.5) → 50 %.
+2. Price below its 200-day average → cash. If the GRU forecasts a strong rise (z > +1.5) → 50 %.
+3. Trailing stop: sell if the close falls 15 % below the highest close since buying, then wait 5 sessions.
+
+The rules were chosen among 24 rule sets on the 3 validation years only (profitable in all 3:
++15.7 %, +7.6 %, +71.8 %), frozen in `reports/v2/frozen_v2.json`, and the test year was then run once.
+The same rules without the GRU made +45.8 % on the test year, so the GRU added about 6.7 points.
+**Honest limits:** v2 was designed after the v1 result was known, so its test year is not a fully
+independent test. Live paper trading (which now uses v2) is the clean check. v2 still trails
+Buy and Hold and the SMA crossover in this boom year. The trailing stop fired several times but
+re-entered while the price stayed above its 200-day average, so the drawdown reached 49.7 %.
+
+```bash
+python -m src.v2.run validate   # 24 rule sets on the validation years  -> reports/v2/validation_summary.csv
+python -m src.v2.run freeze     # lock the chosen rules (refuses to run twice)
+python -m src.v2.run test       # test year once -> reports/v2/test_results.json, ledger/v2_backtest_ledger.jsonl
+python verify_chain.py --ledger ledger/v2_backtest_ledger.jsonl
+```
+Code: `src/v2/system.py` (about 150 lines; it plugs two new agents into the unchanged v1 pipeline).
+The v1 live portfolio (1 session, no trade) is archived in `live/archive_v1/` and `ledger/archive/`.
+
 ## Repository layout
 
 | Path | Content |

@@ -1,4 +1,4 @@
 block,trading_date,fill_date,decision_id,agent,action,quantity,price_krw,costs_krw,portfolio_value_krw,reason,run_label,short_hash,timestamp_utc,timestamp_seoul
-0,2026-11-27,,LV-2026-11-27,ForecastAgent,FORECAST -0.35%,,179100.0,,1342969970.7,"GRU ensemble predicts a fall of -0.35% over the next 5 session(s) (seed spread 0.35%, strength z=-0.57).",live,afee415100ce,2026-11-28T17:57:29+00:00,2026-11-29T02:57:29+09:00
-1,2026-11-27,,LV-2026-11-27,StrategyAgent,SIGNAL HOLD,,179100.0,,1342969970.7,Forecast strength z=-0.57 below sell level -0.5.,live,7d8a7d267939,2026-11-28T17:57:29+00:00,2026-11-29T02:57:29+09:00
-2,2026-11-27,,LV-2026-11-27,RiskAgent,NO_ORDER NONE,0.0,179100.0,,1342969970.7,NO_ORDER: no order. Nothing to trade. Drawdown 0.0%.,live,f5fe05fa13c6,2026-11-28T17:57:29+00:00,2026-11-29T02:57:29+09:00
+0,2026-11-27,,LV-2026-11-27,ForecastAgent,FORECAST -0.35%,,179100.0,,1342969970.7,"GRU ensemble predicts a fall of -0.35% over the next 5 session(s) (seed spread 0.35%, strength z=-0.26 relative to its recent forecasts).",live,0a792da00c66,2026-11-29T17:02:30+00:00,2026-11-30T02:02:30+09:00
+1,2026-11-27,,LV-2026-11-27,StrategyAgent,SIGNAL HOLD,,179100.0,,1342969970.7,"Price -24.9% vs its 200-day average: downtrend, stay in cash.",live,e321ee435eea,2026-11-29T17:02:30+00:00,2026-11-30T02:02:30+09:00
+2,2026-11-27,,LV-2026-11-27,RiskAgent,NO_ORDER NONE,0.0,179100.0,,1342969970.7,NO_ORDER: no order. Nothing to trade. Drawdown 0.0%.,live,0dc00d9723b7,2026-11-29T17:02:30+00:00,2026-11-30T02:02:30+09:00

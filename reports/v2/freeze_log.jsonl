@@ -1,0 +1,1 @@
+{"frozen_at_utc": "2026-11-29T17:00:57+00:00", "rules": {"trend_window": 200, "use_forecast": true, "z_cut": 1.5, "trailing_stop": 0.15, "cooldown_days": 5}, "label": "SMA200 + GRU z1.5 + trail 15%", "selection_file_sha256": "21fa50780ba0f278", "model": "frozen v1 GRU ensemble, unchanged (models/test_model.pkl)", "model_sha256": "7f13c36db108062f", "test_already_run": false}

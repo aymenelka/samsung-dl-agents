@@ -1,0 +1,29 @@
+{
+  "rule": "(the same as v1, fixed before the test is run):\n  * the rule set must use the GRU forecast (trend-only sets are shown for comparison only);\n  * net profit > 0 in at least 2 of the 3 validation years AND in total;\n  * worst validation-year drawdown <= 20 %;\n  * highest stability score = mean yearly Sharpe - 0.5 x its standard deviation.",
+  "chosen": {
+    "trend_window": 200,
+    "use_forecast": true,
+    "z_cut": 1.5,
+    "trailing_stop": 0.15,
+    "cooldown_days": 5
+  },
+  "chosen_label": "SMA200 + GRU z1.5 + trail 15%",
+  "chosen_validation": {
+    "uses_gru": true,
+    "profit_total_krw": 1306870939.2263122,
+    "positive_years": 3,
+    "return_y1": 0.1571280426,
+    "return_y2": 0.0762066408,
+    "return_y3": 0.7177842859,
+    "worst_drawdown": 0.178504056,
+    "mean_sharpe": 1.1336085977,
+    "std_sharpe": 0.8514346211,
+    "exposure": 0.6323526752,
+    "trades_per_year": 15.6666666667,
+    "stability_score": 0.7078912872,
+    "eligible": true
+  },
+  "n_candidates": 24,
+  "n_eligible": 5,
+  "run_at_utc": "2026-11-29T16:55:52+00:00"
+}

@@ -1,0 +1,7 @@
+# Dashboard theme ("terminal dark"); colours mirror the token dict T in dashboard/app.py
+[theme]
+base = "dark"
+primaryColor = "#2dd4bf"
+backgroundColor = "#0f1419"
+secondaryBackgroundColor = "#161c24"
+textColor = "#e6edf3"

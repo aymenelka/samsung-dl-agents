@@ -1,2 +1,2 @@
 date,open,close,equity,cash,shares,weight,predicted_return,signal_z,signal,trend,risk_status,order_side,order_qty,fill_side,fill_qty,fill_price,costs,run_label,model_version
-2026-11-27,171200.0,179100.0,1342969970.703125,1342969970.703125,0,0.0,-0.003480462326985845,-0.5689988648877186,HOLD,DOWNTREND,NO_ORDER,NONE,0,NONE,0,,0.0,live,e1265e46dfee
+2026-11-27,171200.0,179100.0,1342969970.703125,1342969970.703125,0,0.0,-0.0034804620006963875,-0.25639982477557327,HOLD,DOWNTREND,NO_ORDER,NONE,0,NONE,0,,0.0,live,e1265e46dfee

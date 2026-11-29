@@ -1,0 +1,9 @@
+{
+  "run_at_seoul": "2026-11-30T02:02:24+09:00",
+  "events": [
+    "initialising a NEW live portfolio of 1,000,000 USD",
+    "live: session 2026-11-27 close 179,100 -> signal HOLD, risk NO_ORDER NONE 0; equity 1,342,969,971 KRW"
+  ],
+  "chain_ok": true,
+  "last_date": "2026-11-27"
+}

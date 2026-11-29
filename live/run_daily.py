@@ -37,6 +37,7 @@ from src.models.forecasters import Ensemble  # noqa: E402
 from src.models.train_final import MODEL_FILES, model_version, train_and_save  # noqa: E402
 from src.simulation.engine import Orchestrator  # noqa: E402
 from src.simulation.run_test import ensemble_table  # noqa: E402
+from src.v2.system import OrchestratorV2, load_frozen_v2  # noqa: E402
 
 SEOUL = ZoneInfo("Asia/Seoul")
 log = get_logger("live")
@@ -123,12 +124,22 @@ def run(cfg: dict | None = None, clean: dict | None = None, now: datetime | None
             cap = cfg["portfolio"]["initial_capital_usd"] * fx0
             state = {"live_start": str(new[0].date()), "initial_capital_krw": cap, "fx_start": fx0}
         tab = ensemble_table(ens, X, new[0], new[-1])
-        fa = ForecastAgent(tab, fz["horizon"], fz["model"], mv,
-                           centered=fz["strategy"].get("centered", False))
-        orch = Orchestrator(cfg, StrategyParams(**fz["strategy"]), fa, "live", ledger,
-                            state=state.get("engine"), capital_krw=state["initial_capital_krw"],
-                            model_version=mv, config_version=config_version(cfg))
-        feats = X.loc[new, ["sma_ratio_200", "sma200_slope", "sma_ratio_50", "vol_ratio"]].to_dict("index")
+        v2 = load_frozen_v2()          # v2 rules are used for live trading once v2 is frozen
+        state.setdefault("system", "v2" if v2 else "v1")
+        if state["system"] == "v2" and v2 is None:
+            raise RuntimeError("live state was started with v2 but reports/v2/frozen_v2.json is missing")
+        if state["system"] == "v2":
+            fa = ForecastAgent(tab, fz["horizon"], fz["model"], mv, centered=True)
+            orch = OrchestratorV2(cfg, v2, fa, mode="live", ledger=ledger, state=state.get("engine"),
+                                  capital_krw=state["initial_capital_krw"], model_version=mv,
+                                  config_version=config_version(cfg))
+        else:
+            fa = ForecastAgent(tab, fz["horizon"], fz["model"], mv,
+                               centered=fz["strategy"].get("centered", False))
+            orch = Orchestrator(cfg, StrategyParams(**fz["strategy"]), fa, "live", ledger,
+                                state=state.get("engine"), capital_krw=state["initial_capital_krw"],
+                                model_version=mv, config_version=config_version(cfg))
+        feats = X.loc[new].to_dict("index")
         hist_fp = out / "history.csv"
         for t in new:
             did = f"LV-{t.date()}"

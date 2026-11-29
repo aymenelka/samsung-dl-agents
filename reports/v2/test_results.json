@@ -1,0 +1,155 @@
+{
+  "label": "v2 test year, run once with the frozen v2 rules",
+  "disclosure": "v2 was designed after the v1 test result was known; not a fully independent test",
+  "period": [
+    "2025-11-28",
+    "2026-11-27"
+  ],
+  "rules": {
+    "trend_window": 200,
+    "use_forecast": true,
+    "z_cut": 1.5,
+    "trailing_stop": 0.15,
+    "cooldown_days": 5
+  },
+  "rules_label": "SMA200 + GRU z1.5 + trail 15%",
+  "frozen_at_utc": "2026-11-29T17:00:57+00:00",
+  "initial_capital_krw": 1470589965.8203125,
+  "v2": {
+    "final_value_krw": 2241573972.492076,
+    "net_profit_krw": 770984006.6717634,
+    "total_return": 0.5242685075997369,
+    "annual_return": 0.5454803676023736,
+    "max_drawdown": 0.4973405763916011,
+    "sharpe": 0.9961225510653757,
+    "volatility_annual": 0.5827954011778756,
+    "n_trades": 35,
+    "win_rate": 0.5882352941176471,
+    "n_round_trips": 17,
+    "fees_krw": 67831864.07823752,
+    "slippage_krw": 29127629.25,
+    "costs_total_krw": 96959493.32823752,
+    "exposure": 0.6800228247964483,
+    "sessions": 244
+  },
+  "v2_fx": {
+    "start_value_usd": 1000000.0,
+    "final_value_usd": 1668421.1916462965,
+    "net_profit_usd": 668421.1916462965,
+    "trading_result_usd_at_start_fx": 524268.507599737,
+    "fx_effect_usd": 144152.6840465595,
+    "fx_start_krw_per_usd": 1470.5899658203125,
+    "fx_end_krw_per_usd": 1343.530029296875
+  },
+  "v1_frozen": {
+    "final_value_krw": 1384916449.1321998,
+    "net_profit_krw": -85673516.68811274,
+    "total_return": -0.0582579227924509,
+    "annual_return": -0.060109443933631046,
+    "max_drawdown": 0.1785617223715278,
+    "sharpe": -0.6145404939121424,
+    "volatility_annual": 0.12803421739195672,
+    "n_trades": 2,
+    "win_rate": 0.0,
+    "n_round_trips": 1,
+    "fees_krw": 3022131.4381125,
+    "slippage_krw": 1349885.25,
+    "costs_total_krw": 4372016.6881125,
+    "exposure": 0.06613625818337153,
+    "sessions": 244
+  },
+  "buy_and_hold": {
+    "final_value_krw": 2535732015.3402824,
+    "net_profit_krw": 1065142049.5199699,
+    "total_return": 0.7242957413529074,
+    "annual_return": 0.7553734204595894,
+    "max_drawdown": 0.5290999209251575,
+    "sharpe": 1.068196449692459,
+    "volatility_annual": 0.7953880463211498,
+    "n_trades": 1,
+    "win_rate": NaN,
+    "n_round_trips": 0,
+    "fees_krw": 220550.28002999997,
+    "slippage_krw": 734800.2000000001,
+    "costs_total_krw": 955350.48003,
+    "exposure": NaN,
+    "sessions": 244
+  },
+  "sma_crossover": {
+    "final_value_krw": 2862471213.0344205,
+    "net_profit_krw": 1391881247.214108,
+    "total_return": 0.9464781343300546,
+    "annual_return": 0.9894504209989572,
+    "max_drawdown": 0.469816032371435,
+    "sharpe": 1.3536991848288764,
+    "volatility_annual": 0.641755116697278,
+    "n_trades": 4,
+    "win_rate": 0.5,
+    "n_round_trips": 2,
+    "fees_krw": 14425835.3358925,
+    "slippage_krw": 5661017.45,
+    "costs_total_krw": 20086852.7858925,
+    "exposure": NaN,
+    "sessions": 244
+  },
+  "info_only": {
+    "doubled_costs": {
+      "final_value_krw": 2158894365.8500576,
+      "net_profit_krw": 688304400.0297451,
+      "total_return": 0.4680464412429204,
+      "annual_return": 0.486642941167301,
+      "max_drawdown": 0.5081381679865252,
+      "sharpe": 0.9296414601986419,
+      "volatility_annual": 0.5825560209913477,
+      "n_trades": 35,
+      "win_rate": 0.5882352941176471,
+      "n_round_trips": 17,
+      "fees_krw": 133123167.97025998,
+      "slippage_krw": 57166232.0,
+      "costs_total_krw": 190289399.97025996,
+      "exposure": 0.6800769996995529,
+      "sessions": 244
+    },
+    "same_rules_without_gru": {
+      "final_value_krw": 2143394429.7395287,
+      "net_profit_krw": 672804463.9192162,
+      "total_return": 0.45750649709072233,
+      "annual_return": 0.4756208330859917,
+      "max_drawdown": 0.521427044157033,
+      "sharpe": 0.8945729016399363,
+      "volatility_annual": 0.6283999360146658,
+      "n_trades": 14,
+      "win_rate": 0.2857142857142857,
+      "n_round_trips": 7,
+      "fees_krw": 43242005.18078501,
+      "slippage_krw": 18489730.9,
+      "costs_total_krw": 61731736.08078501,
+      "exposure": 0.7488643167847011,
+      "sessions": 244
+    }
+  },
+  "decisions": {
+    "signal": {
+      "BUY": 125,
+      "HOLD": 108,
+      "SELL": 11
+    },
+    "risk_status": {
+      "NO_ORDER": 185,
+      "REJECTED": 27,
+      "APPROVED": 16,
+      "REDUCED": 16
+    }
+  },
+  "ledger": {
+    "file": "ledger/v2_backtest_ledger.jsonl",
+    "n_blocks": 975,
+    "verify": {
+      "ok": true,
+      "n_blocks": 975,
+      "errors": [],
+      "head_hash": "0ccc216e0ec00b345de0f07e416f8f5cec2b4de8c2f7f6ebfc5f13c3ffb65a2b"
+    }
+  },
+  "run_at_utc": "2026-11-29T17:01:03+00:00"
+}
