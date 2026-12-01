@@ -228,6 +228,34 @@ def ledger(mode):
     return _ledger(mode, _mt(LEDGERS[mode]))
 
 
+# ---------------------------------------------------------------------------------- auto-refresh
+# New live runs arrive as files pulled from GitHub (hourly scheduled `git pull`). Poll their mtimes and
+# rerun the whole page when any changed, so an open browser tab picks up the new decision by itself.
+WATCHED = sorted({*LEDGERS.values(), "live/history.csv", "live/state.json", "live/status.json"})
+
+
+def _data_signature():
+    return tuple(_mt(r) for r in WATCHED)
+
+
+@st.fragment(run_every=60)
+def _watch_for_new_data():
+    sig = _data_signature()
+    seen = st.session_state.setdefault("_data_sig", sig)
+    if sig != seen:
+        st.session_state["_data_sig"] = sig
+        # drop saved period selections so the slider re-spans the full window, including the new session
+        for k in [k for k in st.session_state if str(k).startswith("per_")]:
+            del st.session_state[k]
+        st.session_state["_data_updated"] = True
+        st.rerun(scope="app")
+
+
+_watch_for_new_data()
+if st.session_state.pop("_data_updated", False):
+    st.toast("New live-trading data loaded.", icon=":material/sync:")
+
+
 # ================================================================================== required files
 REQUIRED = ["reports/test_results.json", "reports/test_equity.csv", "reports/test_days.csv",
             "reports/test_forecasts.csv", "reports/model_comparison.csv", "reports/selection.json",
