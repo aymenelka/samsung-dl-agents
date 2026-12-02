@@ -1,0 +1,8 @@
+{
+  "run_at_seoul": "2026-12-02T17:14:05+09:00",
+  "events": [
+    "live: session 2026-12-02 close 195,500 -> signal HOLD, risk NO_ORDER NONE 0; equity 1,342,969,971 KRW"
+  ],
+  "chain_ok": true,
+  "last_date": "2026-12-02"
+}
