@@ -59,7 +59,7 @@ The v1 live portfolio (1 session, no trade) is archived in `live/archive_v1/` an
 | `ledger/` | `backtest_ledger.jsonl`, `live_ledger.jsonl`, `replay_ledger.jsonl` and their `*_ledger_view.html/.csv` |
 | `verify_chain.py` | one-command integrity check (also `--tamper-demo`) |
 | `dashboard/app.py` | Streamlit dashboard |
-| `notebooks/samsung_project.ipynb` | the executed project notebook |
+| `notebooks/presentation.ipynb` | the presentation notebook |
 | `reports/` | report, demo script, requirement checklist, results JSON/CSV, figures |
 | `tests/` | leakage, ledger tamper, risk-rule, cost and "run twice" tests |
 | `.github/workflows/` | `live_daily.yml` (schedule) and `tests.yml` |
@@ -82,7 +82,7 @@ python verify_chain.py                 # integrity of every ledger
 python verify_chain.py --tamper-demo   # shows that a modified block is detected
 python -m pytest -q                    # all tests
 streamlit run dashboard/app.py         # dashboard
-jupyter nbconvert --to notebook --execute notebooks/samsung_project.ipynb   # RETRAIN=False by default
+jupyter nbconvert --to notebook --execute notebooks/presentation.ipynb
 python -m src.simulation.replay --sessions 20 --delay 0.5   # day-by-day replay for the demo
 ```
 
@@ -144,10 +144,10 @@ This creates `keys/ledger_private.pem` (git-ignored, never commit it) and `keys/
   `reports/freeze_log.jsonl`) **before** the test was run once.
 - The blockchain proves the decisions were not modified afterwards. It does not prove that the
   forecasts are accurate or that the strategy is profitable.
-- See `reports/report.md` for results, limits and the requirement checklist.
+- See `reports/report.md` for results and limits.
 
 ## Results at a glance
-See `reports/report.md` (generated from the result files) and `reports/checklist.md`.
+See `reports/report.md`.
 In short: the frozen GRU-based system was profitable on all 3 validation folds, but **lost 5.83 % (KRW)
 on the independent last-year test**, while Buy and Hold gained 72 %. The causes and proposed fixes are
 in the report. Traceability and automation work as specified and are covered by tests.
