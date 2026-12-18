@@ -1,11 +1,10 @@
 {
-  "run_at_seoul": "2026-12-17T23:41:09+09:00",
+  "run_at_seoul": "2026-12-18T23:28:36+09:00",
   "events": [
-    "catch-up: session 2026-12-16 close 174,000 -> signal HOLD, risk NO_ORDER NONE 0; equity 1,342,969,971 KRW",
-    "live: session 2026-12-17 close 179,000 -> signal HOLD, risk NO_ORDER NONE 0; equity 1,342,969,971 KRW"
+    "live: session 2026-12-18 close 178,100 -> signal HOLD, risk NO_ORDER NONE 0; equity 1,342,969,971 KRW"
   ],
   "chain_ok": true,
-  "last_date": "2026-12-17",
+  "last_date": "2026-12-18",
   "model_version": "e1265e46dfee",
   "model_train_end": "2026-11-19"
 }
