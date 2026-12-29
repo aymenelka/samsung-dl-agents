@@ -22,10 +22,10 @@
       "high": null
     },
     "pending": {
-      "decision_date": "2026-12-24",
+      "decision_date": "2026-12-28",
       "order": {
-        "decision_id": "LV-2026-12-24",
-        "date": "2026-12-24",
+        "decision_id": "LV-2026-12-28",
+        "date": "2026-12-28",
         "status": "NO_ORDER",
         "order_side": "NONE",
         "order_quantity": 0,
@@ -34,8 +34,8 @@
         "reason": "NO_ORDER: no order. Nothing to trade. Drawdown 0.0%."
       }
     },
-    "last_date": "2026-12-24"
+    "last_date": "2026-12-28"
   },
-  "last_date": "2026-12-24",
-  "updated_at_seoul": "2026-12-26T00:17:14+09:00"
+  "last_date": "2026-12-28",
+  "updated_at_seoul": "2026-12-30T01:00:43+09:00"
 }
