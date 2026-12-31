@@ -1,7 +1,7 @@
 {
-  "run_at_seoul": "2027-01-01T00:49:46+09:00",
+  "run_at_seoul": "2027-01-01T03:04:21+09:00",
   "events": [
-    "catch-up: session 2026-12-30 close 176,100 -> signal HOLD, risk NO_ORDER NONE 0; equity 1,342,969,971 KRW"
+    "no new completed session since 2026-12-30 (weekend, holiday or data not yet published): nothing to do"
   ],
   "chain_ok": true,
   "last_date": "2026-12-30",
